@@ -1,0 +1,47 @@
+name: 提出功能建议
+description: 说明具体工作场景和希望完成的任务。
+title: "[建议] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请隐去真实业务数据、坐标、个人信息、访问密钥和机器路径。[安全问题请私下报告](https://github.com/SpDDoggy/GeoPreviewer/blob/main/SECURITY.md)。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及哪部分？
+      description: 选择最接近的功能区。
+      options:
+        - 数据目录与格式
+        - 地图、符号与底图
+        - 属性、选择与导出
+        - 布局制图
+        - 空间分析
+        - 网络分析
+        - SDK 与开发示例
+        - MCP 与自动化
+        - 安装、更新与文件关联
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: 希望完成什么任务？
+      description: 给出输入、希望得到的结果以及当前遇到的困难。
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: 现在如何处理？
+      description: 哪些步骤需要反复操作？
+    validations:
+      required: false
+  - type: textarea
+    id: example
+    attributes:
+      label: 怎样验证改进有效？
+      description: 可提供一个预期结果或可公开的样例。
+    validations:
+      required: false

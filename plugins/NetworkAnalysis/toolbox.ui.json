@@ -1,0 +1,39 @@
+{
+  "optional": [
+    "map.pick",
+    "panel.icons",
+    "toolbox.optional-layers"
+  ],
+  "panels": {
+    "network": {
+      "icon": "NetworkAnalysis",
+      "pick": [
+        "origins",
+        "destinations",
+        "barriers",
+        "via"
+      ],
+      "optionalLayers": [
+        {
+          "key": "barriers",
+          "label": "障碍点",
+          "tools": [
+            "shortest",
+            "fastest",
+            "via",
+            "alternative",
+            "nearest",
+            "reachable",
+            "service",
+            "od",
+            "cumulative",
+            "gravity",
+            "two_step",
+            "median",
+            "tour"
+          ]
+        }
+      ]
+    }
+  }
+}

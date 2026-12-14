@@ -1,0 +1,7 @@
+{
+  "children": [
+    { "type": "value", "label": "已选要素", "bind": "selection.count" },
+    { "type": "button", "text": "统计", "command": "summarize" },
+    { "type": "value", "label": "涉及图层", "bind": "result.layers" }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "category": "network-analysis",
+  "tags": [
+    "网络分析",
+    "最短路径",
+    "服务区",
+    "选址",
+    "配送",
+    "MCP"
+  ],
+  "icon": "assets/icon.svg",
+  "screenshots": [
+    "docs/network-result.png",
+    "docs/network-list.png",
+    "docs/network-form.png"
+  ],
+  "readme": "README.md",
+  "changelog": "CHANGELOG.md",
+  "languages": [
+    "zh-CN"
+  ]
+}

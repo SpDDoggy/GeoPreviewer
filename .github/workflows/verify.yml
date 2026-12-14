@@ -1,0 +1,55 @@
+name: Verify SDK, MCP and examples
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUTF8: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: python -m pip install jsonschema -r plugins/NetworkAnalysis/requirements.txt -r plugins/SpatialAnalysis/requirements.txt
+      - name: Check documentation, schemas and samples
+        run: python .github/scripts/check.py
+      - name: Build public projects
+        run: |
+          foreach ($path in 'mcp', 'examples/managed', 'examples/providers') {
+            dotnet build $path -c Release
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - name: Validate panels and plugin manifests
+        run: |
+          $server = 'mcp/bin/Release/net10.0/GeoPreviewer.Mcp.dll'
+          foreach ($path in 'examples/qingyu.lookup', 'examples/mcp', 'examples/selection', 'examples/python-worker', 'examples/spatial-extension', 'examples/managed/bin/Release/net10.0', 'examples/providers/bin/Release/net10.0', 'sdk/ui-kit/starter', 'sdk/ui-kit/gallery', 'sdk/ui-kit/adaptive') {
+            dotnet $server --plugin validate $path
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - name: Test MCP protocol
+        run: python mcp/tests/test_protocol.py --command dotnet mcp/bin/Release/net10.0/GeoPreviewer.Mcp.dll --protocol-test
+      - name: Test client configuration
+        run: python -m unittest discover -s mcp/tests -p test_agent_setup.py
+      - name: Test analysis plugins
+        run: |
+          foreach ($test in 'NetworkAnalysis/test_compat', 'NetworkAnalysis/test_graph', 'NetworkAnalysis/test_analysis', 'SpatialAnalysis/test_compat', 'SpatialAnalysis/test_vector', 'SpatialAnalysis/test_raster') {
+            python "plugins/$test.py"
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }

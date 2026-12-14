@@ -1,0 +1,120 @@
+{
+  "children": [
+    {
+      "type": "label",
+      "text": "字段分布"
+    },
+    {
+      "type": "layerPicker",
+      "label": "图层",
+      "bind": "layer"
+    },
+    {
+      "type": "fieldPicker",
+      "label": "字段",
+      "bind": "field",
+      "layer": "$layer"
+    },
+    {
+      "type": "text",
+      "label": "筛选条件",
+      "bind": "where"
+    },
+    {
+      "type": "number",
+      "label": "起始行",
+      "bind": "offset"
+    },
+    {
+      "type": "select",
+      "label": "排序",
+      "bind": "order",
+      "options": [
+        "频次降序",
+        "字段值升序"
+      ]
+    },
+    {
+      "type": "checkbox",
+      "label": "忽略空值",
+      "bind": "skip"
+    },
+    {
+      "type": "dialog",
+      "text": "报表标签",
+      "children": [
+        {
+          "type": "colorPicker",
+          "label": "标签颜色",
+          "bind": "color",
+          "text": "#0063D1"
+        },
+        {
+          "type": "filePicker",
+          "text": "选择参考文件",
+          "bind": "reference"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "text": "统计当前页",
+      "variant": "primary",
+      "command": "summarize",
+      "fetch": "table.query"
+    },
+    {
+      "type": "progress"
+    },
+    {
+      "type": "value",
+      "label": "本页有效行数",
+      "bind": "result.valid"
+    },
+    {
+      "type": "tabs",
+      "children": [
+        {
+          "type": "group",
+          "label": "频次",
+          "children": [
+            {
+              "type": "chart",
+              "bind": "result.bars"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": "明细",
+          "children": [
+            {
+              "type": "dataGrid",
+              "bind": "result.records"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": "标签",
+          "children": [
+            {
+              "type": "treeView",
+              "bind": "result.nodes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "value",
+      "label": "已选要素",
+      "bind": "selection.count"
+    },
+    {
+      "type": "mapOverlay",
+      "bind": "result.markers",
+      "label": "选中要素首点"
+    }
+  ]
+}

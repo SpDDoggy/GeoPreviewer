@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(GeoPreviewerRoot)' == ''">
+    <ProjectReference Include="../../sdk/contracts/GeoPreviewer.PluginContracts/GeoPreviewer.PluginContracts.csproj" />
+    <ProjectReference Include="../../sdk/contracts/GeoPreviewer.Contracts/GeoPreviewer.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(GeoPreviewerRoot)' != ''">
+    <Reference Include="GeoPreviewer.PluginContracts" HintPath="$(GeoPreviewerRoot)/app/libraries/GeoPreviewer.PluginContracts.dll" Private="false" />
+    <Reference Include="GeoPreviewer.Contracts" HintPath="$(GeoPreviewerRoot)/app/libraries/GeoPreviewer.Contracts.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="plugin.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

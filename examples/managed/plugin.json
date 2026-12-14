@@ -1,0 +1,28 @@
+{
+  "id": "example.managed",
+  "name": "选择概览",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "managed": "ManagedExample.dll",
+  "permissions": ["managed.run", "layers.read", "selection.read", "map.zoomSelection"],
+  "contributes": {
+    "setting": { "label": "显示要素编号", "default": false },
+    "panels": [
+      {
+        "id": "overview",
+        "title": "选择概览",
+        "position": "right",
+        "modes": ["map"],
+        "icon": "Properties",
+        "view": "@managed"
+      },
+      {
+        "id": "statistics",
+        "title": "统计",
+        "position": "inspectorTab",
+        "modes": ["map"],
+        "view": "panel.json"
+      }
+    ]
+  }
+}

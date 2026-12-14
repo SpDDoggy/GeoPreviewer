@@ -1,0 +1,39 @@
+{
+  "id": "example.pyworker",
+  "name": "面积换算与要素计数",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "permissions": ["worker.run", "script.run", "mcp.tools"],
+  "worker": {
+    "entries": {"python": "main.py"},
+    "lifetime": "session",
+    "files": [
+      "main.py",
+      "geopreviewer.py",
+      "algorithms/area.py",
+      "vendor/area_units.py"
+    ]
+  },
+  "script": "panel.py",
+  "contributes": {
+    "panels": [
+      {"id": "area", "title": "面积换算", "position": "right", "modes": ["map"], "view": "panel.json"}
+    ]
+  },
+  "mcpTools": [
+    {
+      "name": "hectares",
+      "description": "将平方米换算为公顷",
+      "inputs": {
+        "square_meters": {"type": "number", "description": "面积（平方米）", "minimum": 0, "required": true}
+      }
+    },
+    {
+      "name": "count",
+      "description": "统计源几何快照内的要素数量",
+      "inputs": {
+        "data": {"type": "result", "description": "source_geometry 快照的 result_id", "required": true}
+      }
+    }
+  ]
+}

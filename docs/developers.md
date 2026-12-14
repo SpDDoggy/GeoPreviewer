@@ -4,6 +4,8 @@
 
 想把几步重复操作交给 AI，可以连接本地 MCP 服务。想让同事每次打开地图都能使用相同的查询界面，可以写一个声明式插件。下面两条路径使用同一份 [青屿河湾数据](../examples/Qingyu.geojson)。
 
+[编译开源 MCP 服务](../mcp/)　·　[SDK](../sdk/)　·　[UI Kit](../sdk/ui-kit/)　·　[开发示例](../examples/)
+
 ## 连接 MCP
 
 以下命令使用 5.0 Windows 安装目录中的程序。请在安装根目录打开 PowerShell。
@@ -47,7 +49,7 @@ $gp = (Resolve-Path $exe).Path
 
 [plugin.json](../examples/qingyu.lookup/plugin.json) 定义右侧面板、图层菜单和权限。[panel.json](../examples/qingyu.lookup/panel.json) 绑定图层、查询条件、结果表格与已选数量。示例只读取图层、选区和属性，不包含脚本或 DLL。
 
-[![青屿查询面板，结果表返回 825 条记录，当前地图选中 6 个要素](../assets/readme/plugin.png)](../assets/readme/plugin.png)
+[![青屿查询面板，结果表返回 825 条记录，当前地图选中 6 个要素](../assets/screenshots/plugin.png)](../assets/screenshots/plugin.png)
 
 **查询结果与地图选区分别计数。** 示例中未填写筛选条件，所以面板查到全部 825 条记录。地图中仍选中 6 块公园。
 
@@ -106,4 +108,4 @@ $panel = "$work\qingyu.lookup"
 - **托管扩展**　可通过 .NET 扩展控件与数据提供者。开发资料放在安装目录的 `resources\plugin-sdk`。
 - **调用分析插件**　桌面启用和 MCP 授权分开管理。确认插件来源、权限后，在普通独立会话重新连接。异步工具返回任务编号后，用 `geopreviewer_plugin_job` 查询，状态为 `succeeded` 时读取结果。
 
-[青屿河湾教程](quickstart.md)　·　[空间分析](https://github.com/SpDDoggy/GPPlugins-official-SpatialAnalysis)　·　[网络分析](https://github.com/SpDDoggy/GPPlugins-official-NetworkAnalysis)
+[青屿河湾教程](quickstart.md)　·　[空间分析](../plugins/SpatialAnalysis)　·　[网络分析](../plugins/NetworkAnalysis)

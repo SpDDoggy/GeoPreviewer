@@ -1,0 +1,135 @@
+{
+  "children": [
+    {
+      "type": "layerPicker",
+      "bind": "layer",
+      "label": "图层"
+    },
+    {
+      "type": "checkbox",
+      "bind": "advanced",
+      "label": "高级选项"
+    },
+    {
+      "type": "sqlEditor",
+      "label": "查询条件",
+      "bind": "where",
+      "layer": "$layer"
+    },
+    {
+      "type": "button",
+      "variant": "primary",
+      "command": "table.query",
+      "text": "查询",
+      "enabledWhen": {
+        "mode": "map",
+        "permission": "table.query"
+      }
+    },
+    {
+      "type": "value",
+      "label": "记录数",
+      "bind": "result.total_rows"
+    },
+    {
+      "type": "dataGrid",
+      "bind": "result.records"
+    },
+    {
+      "type": "value",
+      "label": "已选要素",
+      "bind": "selection.count",
+      "visibleWhen": {
+        "hasSelection": true
+      }
+    },
+    {
+      "type": "tabs",
+      "visibleWhen": {
+        "input": "advanced",
+        "is": true
+      },
+      "children": [
+        {
+          "type": "group",
+          "label": "样式",
+          "children": [
+            {
+              "type": "colorRampPicker",
+              "label": "色带",
+              "bind": "ramp"
+            },
+            {
+              "type": "symbolPicker",
+              "label": "点符号",
+              "bind": "symbol",
+              "geometry": "point",
+              "enabledWhen": {
+                "geometry": "point"
+              }
+            },
+            {
+              "type": "slider",
+              "label": "透明度",
+              "bind": "opacity",
+              "min": 0,
+              "max": 1,
+              "step": 0.05,
+              "text": "0.75"
+            },
+            {
+              "type": "crsPicker",
+              "label": "目标坐标系",
+              "bind": "target"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": "参数",
+          "children": [
+            {
+              "type": "multiSelect",
+              "label": "要素类型",
+              "bind": "types",
+              "options": [
+                "点",
+                "线",
+                "面"
+              ]
+            },
+            {
+              "type": "dateTimePicker",
+              "label": "日期时间",
+              "bind": "timestamp",
+              "text": "2026-12-01T08:30"
+            },
+            {
+              "type": "folderPicker",
+              "label": "输出目录",
+              "bind": "folder"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": "映射",
+          "visibleWhen": {
+            "minWidth": 230
+          },
+          "children": [
+            {
+              "type": "editableGrid",
+              "label": "重分类",
+              "bind": "rows",
+              "options": [
+                "原值",
+                "目标值"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

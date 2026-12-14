@@ -1,0 +1,36 @@
+{
+  "id": "uikit.gallery",
+  "name": "属性统计",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "permissions": [
+    "layers.read",
+    "table.query",
+    "selection.read",
+    "geometry.read",
+    "map.overlay",
+    "script.run"
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "inspector",
+        "title": "属性统计",
+        "position": "right",
+        "modes": [
+          "map"
+        ],
+        "icon": "Diagnostics",
+        "view": "panel.json",
+        "menus": [
+          "layer"
+        ]
+      }
+    ],
+    "setting": {
+      "label": "标记选中要素",
+      "default": true
+    }
+  },
+  "script": "main.py"
+}

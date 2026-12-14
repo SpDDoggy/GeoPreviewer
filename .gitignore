@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+**/__pycache__/
+*.py[cod]
+.venv/
+**/.pytest_cache/
+.vs/
+.idea/
+*.user
+*.suo
+*.gpplugin
+*.pfx
+.env
+*.local
+**/dist/

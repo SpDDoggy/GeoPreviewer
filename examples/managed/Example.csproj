@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ManagedExample</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(GeoPreviewerRoot)' == ''">
+    <ProjectReference Include="../../sdk/contracts/GeoPreviewer.PluginContracts/GeoPreviewer.PluginContracts.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(GeoPreviewerRoot)' != ''">
+    <Reference Include="GeoPreviewer.PluginContracts" HintPath="$(GeoPreviewerRoot)/app/libraries/GeoPreviewer.PluginContracts.dll" Private="false" />
+    <Reference Include="GeoPreviewer.Contracts" HintPath="$(GeoPreviewerRoot)/app/libraries/GeoPreviewer.Contracts.dll" Private="false" />
+    <Reference Include="Avalonia.Base" HintPath="$(GeoPreviewerRoot)/app/libraries/Avalonia.Base.dll" Private="false" />
+    <Reference Include="Avalonia.Controls" HintPath="$(GeoPreviewerRoot)/app/libraries/Avalonia.Controls.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CopyExampleManifest" AfterTargets="Build">
+    <Copy SourceFiles="plugin.json;panel.json" DestinationFolder="$(TargetDir)" />
+  </Target>
+</Project>

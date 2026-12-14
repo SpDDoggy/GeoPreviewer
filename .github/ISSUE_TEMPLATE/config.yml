@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使用与开发文档
+    url: https://github.com/SpDDoggy/GeoPreviewer/tree/main/docs
+    about: 查阅数据格式、教学样例、插件 SDK 与 MCP 接入步骤。
+  - name: 私下报告安全问题
+    url: https://github.com/SpDDoggy/GeoPreviewer/blob/main/SECURITY.md
+    about: 先查看私下联系作者的方式，避免在公开页面发布敏感材料。

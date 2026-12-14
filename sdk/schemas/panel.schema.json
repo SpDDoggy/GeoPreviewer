@@ -1,0 +1,682 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "presentation":{"type":"object"},
+    "children": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/control"
+      }
+    },
+    "toolbox": {
+      "type": "array", "minItems": 1, "maxItems": 512,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id","title","group","keywords","parameters"],
+        "properties": {
+          "presentation":{"type":"object"},
+          "id":{"type":"string","minLength":1}, "title":{"type":"string","minLength":1},
+          "group":{"type":"string","minLength":1}, "keywords":{"type":"string"},
+          "icon":{"type":"string","maxLength":96}, "help":{"type":"string","maxLength":8192},
+          "command":{"type":"string","default":"execute"},
+          "parameters":{
+            "type":"array","items":{
+              "type":"object","additionalProperties":false,"required":["key","label","type"],
+              "if":{"properties":{"pick":{"const":true}},"required":["pick"]},
+              "then":{"properties":{"type":{"const":"layer"}}},
+              "properties":{
+                "presentation":{"type":"object"},
+                "pick":{"type":"boolean","default":false},
+                "key":{"type":"string"},"label":{"type":"string"},"required":{"type":"boolean"},
+                "type":{"enum":["layer","layers","raster","field","number","integer","distance","choice","text","bool"]},
+                "source":{"type":"string","default":"input"},"advanced":{"type":"boolean"},
+                "value":{"type":"string"},"options":{"type":"array","items":{"type":"string"}}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "if":{"required":["toolbox"]},
+  "then":{"properties":{"children":{"maxItems":0}}},
+  "else":{"properties":{"children":{"minItems":1}}},
+  "required": [
+    "children"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "knownControlType": {"enum":["label","value","text","number","checkbox","select","layerPicker","fieldPicker","button","group","dataGrid","treeView","chart","tabs","filePicker","colorPicker","progress","dialog","mapOverlay","editableGrid","multiSelect","dateTimePicker","slider","folderPicker","colorRampPicker","sqlEditor","crsPicker","symbolPicker"]},
+    "control": {
+      "type": "object",
+      "properties": {
+        "type": {"type":"string","pattern":"^[a-zA-Z][a-zA-Z0-9_.-]*$","maxLength":80},
+        "fallback": {"enum":["label","value","text","number","checkbox","select","layerPicker","fieldPicker","group","button"]},
+        "presentation": {"type":"object"},
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string"
+        },
+        "bind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z][a-z0-9_-]*(\\.[a-zA-Z0-9_-]+)*$"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "variant": {
+          "const": "primary"
+        },
+        "layer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "geometry": {
+          "enum": [
+            "point",
+            "polyline",
+            "polygon",
+            "raster"
+          ]
+        },
+        "filter": {
+          "const": "numeric"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/control"
+          },
+          "minItems": 1
+        },
+        "fetch": {
+          "enum": [
+            "layer.schema",
+            "table.query",
+            "table.summary",
+            "geometry.source",
+            "geometry.query",
+            "geometry.transform",
+            "geometry.measure",
+            "geometry.intersects",
+            "geometry.transformBatch",
+            "raster.statistics",
+            "raster.calculate",
+            "layout.inspect"
+          ]
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "step": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "visibleWhen": {
+          "$ref": "#/$defs/condition"
+        },
+        "enabledWhen": {
+          "$ref": "#/$defs/condition"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {"required":["fallback"]},
+          "then": {"$ref":"#/$defs/fallbackContract"},
+          "else": {"properties":{"type":{"$ref":"#/$defs/knownControlType"}}}
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "label"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "value"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bind"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "text"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bind"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "checkbox"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bind"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "number"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bind"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "select"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bind",
+              "options"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "layerPicker"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bind"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "fieldPicker"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bind",
+              "layer"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "button"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "text",
+              "command"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "group"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "children"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "dataGrid"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bind"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "treeView"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bind"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "chart"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bind"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "tabs"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "children"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "filePicker"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bind"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "colorPicker"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bind"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "dialog"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "children",
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "mapOverlay"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bind",
+              "label"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "dataGrid",
+                  "chart",
+                  "treeView",
+                  "progress",
+                  "mapOverlay"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "bind": {
+                "pattern": "^result\\..+"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "tabs"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "children": {
+                "items": {
+                  "anyOf": [
+                    {"properties":{"type":{"const":"group"}}},
+                    {"required":["fallback"],"properties":{"type":{"not":{"$ref":"#/$defs/knownControlType"}},"fallback":{"const":"group"}}}
+                  ],
+                  "required": [
+                    "label"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "colorPicker"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "text": {
+                "pattern": "^#[A-Fa-f0-9]{6}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "editableGrid",
+                  "multiSelect",
+                  "dateTimePicker",
+                  "slider",
+                  "folderPicker",
+                  "colorRampPicker",
+                  "sqlEditor",
+                  "crsPicker",
+                  "symbolPicker"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bind"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "editableGrid"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "options"
+            ],
+            "properties": {
+              "options": {
+                "maxItems": 16,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "multiSelect"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "options"
+            ],
+            "properties": {
+              "options": {
+                "maxItems": 128,
+                "uniqueItems": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "symbolPicker"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "geometry": {
+                "enum": [
+                  "point",
+                  "polyline",
+                  "polygon"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "dateTimePicker"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "text": {
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "slider"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "min": false,
+              "max": false,
+              "step": false
+            }
+          }
+        }
+      ]
+    },
+    "fallbackContract": {
+      "properties": {"min":false,"max":false,"step":false},
+      "allOf": [
+        {"if":{"anyOf":[{"required":["command"]},{"required":["fetch"]},{"required":["variant"]}]},"then":{"properties":{"fallback":{"enum":["button"]}}}},
+        {"if":{"anyOf":[{"required":["layer"]},{"required":["filter"]}]},"then":{"properties":{"fallback":{"enum":["fieldPicker"]}}}},
+        {"if":{"required":["geometry"]},"then":{"properties":{"fallback":{"enum":["layerPicker"]}}}},
+        {"if":{"required":["options"]},"then":{"properties":{"fallback":{"enum":["select"]}}}},
+        {"if":{"required":["children"]},"then":{"properties":{"fallback":{"enum":["group"]}}}},
+        {"if":{"required":["text"]},"then":{"properties":{"fallback":{"enum":["label","text","button"]}}}},
+        {"if":{"properties":{"fallback":{"const":"label"}}},"then":{"required":["text"]}},
+        {"if":{"properties":{"fallback":{"const":"button"}}},"then":{"required":["command","text"]}},
+        {"if":{"properties":{"fallback":{"const":"select"}}},"then":{"required":["options"]}},
+        {"if":{"properties":{"fallback":{"const":"group"}}},"then":{"required":["children"]}},
+        {"if":{"properties":{"fallback":{"const":"fieldPicker"}}},"then":{"required":["layer"]}},
+        {"if":{"properties":{"fallback":{"enum":["label","button","group"]}}},"then":{"properties":{"bind":false}},"else":{"required":["bind"]}},
+        {"if":{"properties":{"type":{"$ref":"#/$defs/knownControlType"},"fallback":{"const":"label"}}},"then":{"properties":{"type":{"enum":["label"]}}}},
+        {"if":{"properties":{"type":{"$ref":"#/$defs/knownControlType"},"fallback":{"const":"value"}}},"then":{"properties":{"type":{"enum":["value","chart","treeView","dataGrid","progress"]}}}},
+        {"if":{"properties":{"type":{"$ref":"#/$defs/knownControlType"},"fallback":{"const":"text"}}},"then":{"properties":{"type":{"enum":["text","sqlEditor"]}}}},
+        {"if":{"properties":{"type":{"$ref":"#/$defs/knownControlType"},"fallback":{"const":"number"}}},"then":{"properties":{"type":{"enum":["number"]}}}},
+        {"if":{"properties":{"type":{"$ref":"#/$defs/knownControlType"},"fallback":{"const":"checkbox"}}},"then":{"properties":{"type":{"enum":["checkbox"]}}}},
+        {"if":{"properties":{"type":{"$ref":"#/$defs/knownControlType"},"fallback":{"const":"select"}}},"then":{"properties":{"type":{"enum":["select"]}}}},
+        {"if":{"properties":{"type":{"$ref":"#/$defs/knownControlType"},"fallback":{"const":"layerPicker"}}},"then":{"properties":{"type":{"enum":["layerPicker"]}}}},
+        {"if":{"properties":{"type":{"$ref":"#/$defs/knownControlType"},"fallback":{"const":"fieldPicker"}}},"then":{"properties":{"type":{"enum":["fieldPicker"]}}}},
+        {"if":{"properties":{"type":{"$ref":"#/$defs/knownControlType"},"fallback":{"const":"group"}}},"then":{"properties":{"type":{"enum":["group","tabs"]}}}},
+        {"if":{"properties":{"type":{"$ref":"#/$defs/knownControlType"},"fallback":{"const":"button"}}},"then":{"properties":{"type":{"enum":["button"]}}}}
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "map",
+            "layout"
+          ]
+        },
+        "geometry": {
+          "enum": [
+            "point",
+            "polyline",
+            "polygon",
+            "raster",
+            "table"
+          ]
+        },
+        "hasCrs": {
+          "type": "boolean"
+        },
+        "hasSelection": {
+          "type": "boolean"
+        },
+        "permission": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minWidth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxWidth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "input": {
+          "type": "string",
+          "minLength": 1
+        },
+        "is": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        }
+      },
+      "dependentRequired": {
+        "input": [
+          "is"
+        ],
+        "is": [
+          "input"
+        ]
+      }
+    }
+  }
+}

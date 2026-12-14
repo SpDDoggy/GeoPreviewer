@@ -1,0 +1,29 @@
+{
+  "id": "example.selection",
+  "name": "选中要素统计",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "permissions": [
+    "layers.read",
+    "selection.read",
+    "script.run"
+  ],
+  "script": "main.py",
+  "contributes": {
+    "panels": [
+      {
+        "id": "summary",
+        "title": "选中要素统计",
+        "position": "right",
+        "modes": [
+          "map"
+        ],
+        "view": "panel.json",
+        "icon": "Diagnostics",
+        "menus": [
+          "map"
+        ]
+      }
+    ]
+  }
+}

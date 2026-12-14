@@ -1,0 +1,54 @@
+name: 报告问题
+description: 报告打开失败、显示异常、数据不一致或性能问题。
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请隐去真实业务数据、坐标、个人信息、访问密钥和机器路径。[安全问题请私下报告](https://github.com/SpDDoggy/GeoPreviewer/blob/main/SECURITY.md)。
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及哪部分？
+      description: 选择最接近的功能区。
+      options:
+        - 数据目录与格式
+        - 地图、符号与底图
+        - 属性、选择与导出
+        - 布局制图
+        - 空间分析
+        - 网络分析
+        - SDK 与开发示例
+        - MCP 与自动化
+        - 安装、更新与文件关联
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 应用与环境
+      description: 填写 GeoPreviewer 版本、Windows 版本及相关插件版本。
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 数据与范围
+      description: 说明格式、几何类型、坐标系和大致规模。可以使用青屿示例编号。
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何重现？
+      description: 从打开数据开始，列出操作和必要参数。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期与实际结果
+      description: 如涉及性能，请分开描述首次显示与后续操作。可添加脱敏截图。
+    validations:
+      required: true

@@ -1,0 +1,376 @@
+{
+  "id": "geo.network",
+  "name": "网络分析",
+  "version": "1.0.1",
+  "apiVersion": "1",
+  "author": "GeoPreviewer",
+  "permissions": [
+    "layers.read",
+    "selection.read",
+    "toolbox.results",
+    "worker.run",
+    "script.run",
+    "mcp.tools"
+  ],
+  "worker": {
+    "entries": {
+      "python": "main.py"
+    },
+    "lifetime": "session",
+    "files": [
+      "geopreviewer.py",
+      "main.py",
+      "catalog.json",
+      "toolbox.ui.json",
+      "vector_io.py",
+      "graph.py",
+      "analysis.py"
+    ]
+  },
+  "contributes": {
+    "panels": [
+      {
+        "id": "network",
+        "title": "网络分析",
+        "position": "right",
+        "modes": [
+          "map"
+        ],
+        "icon": "Extensions",
+        "view": "panel.json",
+        "acceptsTools": true
+      }
+    ]
+  },
+  "mcpTools": [
+    {
+      "name": "catalog",
+      "description": "查询路网工具、参数及帮助",
+      "inputs": {
+        "algorithm": {
+          "type": "string",
+          "description": "工具标识"
+        }
+      }
+    },
+    {
+      "name": "execute",
+      "description": "运行网络分析。用 catalog 获取参数。道路须为线，位置须为点。",
+      "inputs": {
+        "algorithm": {
+          "type": "string",
+          "description": "算法标识",
+          "required": true,
+          "enum": [
+            "shortest",
+            "fastest",
+            "via",
+            "alternative",
+            "nearest",
+            "reachable",
+            "service",
+            "od",
+            "build",
+            "nodes",
+            "deadends",
+            "components",
+            "cumulative",
+            "gravity",
+            "two_step",
+            "detour",
+            "median",
+            "tour"
+          ]
+        },
+        "output_name": {
+          "type": "string",
+          "description": "输出名称"
+        },
+        "roads": {
+          "type": "object",
+          "description": "roads",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "本地绝对路径",
+              "required": true
+            },
+            "layer": {
+              "type": "string",
+              "description": "图层名称"
+            },
+            "table_id": {
+              "type": "integer",
+              "description": "表编号"
+            },
+            "ids": {
+              "type": "array",
+              "description": "要素编号",
+              "items": {
+                "type": "integer",
+                "description": "FID"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "roads_result": {
+          "type": "result",
+          "description": "同会话图层结果或源几何快照"
+        },
+        "origins_xy": {
+          "type": "array",
+          "description": "起点坐标 [[x,y],…]，默认 WGS84 经度、纬度",
+          "items": {
+            "type": "array",
+            "description": "坐标对",
+            "items": {
+              "type": "number",
+              "description": "坐标分量"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 1
+        },
+        "origins": {
+          "type": "object",
+          "description": "origins",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "本地绝对路径",
+              "required": true
+            },
+            "layer": {
+              "type": "string",
+              "description": "图层名称"
+            },
+            "table_id": {
+              "type": "integer",
+              "description": "表编号"
+            },
+            "ids": {
+              "type": "array",
+              "description": "要素编号",
+              "items": {
+                "type": "integer",
+                "description": "FID"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "origins_result": {
+          "type": "result",
+          "description": "同会话图层结果或源几何快照"
+        },
+        "destinations_xy": {
+          "type": "array",
+          "description": "终点坐标 [[x,y],…]，默认 WGS84 经度、纬度",
+          "items": {
+            "type": "array",
+            "description": "坐标对",
+            "items": {
+              "type": "number",
+              "description": "坐标分量"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 1
+        },
+        "destinations": {
+          "type": "object",
+          "description": "destinations",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "本地绝对路径",
+              "required": true
+            },
+            "layer": {
+              "type": "string",
+              "description": "图层名称"
+            },
+            "table_id": {
+              "type": "integer",
+              "description": "表编号"
+            },
+            "ids": {
+              "type": "array",
+              "description": "要素编号",
+              "items": {
+                "type": "integer",
+                "description": "FID"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "destinations_result": {
+          "type": "result",
+          "description": "同会话图层结果或源几何快照"
+        },
+        "barriers_xy": {
+          "type": "array",
+          "description": "障碍点坐标 [[x,y],…]，默认 WGS84 经度、纬度",
+          "items": {
+            "type": "array",
+            "description": "坐标对",
+            "items": {
+              "type": "number",
+              "description": "坐标分量"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 1
+        },
+        "barriers": {
+          "type": "object",
+          "description": "barriers",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "本地绝对路径",
+              "required": true
+            },
+            "layer": {
+              "type": "string",
+              "description": "图层名称"
+            },
+            "table_id": {
+              "type": "integer",
+              "description": "表编号"
+            },
+            "ids": {
+              "type": "array",
+              "description": "要素编号",
+              "items": {
+                "type": "integer",
+                "description": "FID"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "barriers_result": {
+          "type": "result",
+          "description": "同会话图层结果或源几何快照"
+        },
+        "tolerance": {
+          "type": "number",
+          "description": "最大吸附距离（米）"
+        },
+        "cgcs_approx": {
+          "type": "boolean",
+          "description": "近似对齐 WGS84 与 CGCS2000"
+        },
+        "speed": {
+          "type": "number",
+          "description": "默认速度（千米/小时）"
+        },
+        "speed_field": {
+          "type": "string",
+          "description": "速度字段（千米/小时）"
+        },
+        "direction_field": {
+          "type": "string",
+          "description": "方向字段（双向 0，顺向 1，逆向 -1）"
+        },
+        "intersections": {
+          "type": "boolean",
+          "description": "在同层交点打断"
+        },
+        "level_field": {
+          "type": "string",
+          "description": "道路层级字段"
+        },
+        "via_xy": {
+          "type": "array",
+          "description": "途经点坐标 [[x,y],…]，默认 WGS84 经度、纬度",
+          "items": {
+            "type": "array",
+            "description": "坐标对",
+            "items": {
+              "type": "number",
+              "description": "坐标分量"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 1
+        },
+        "via": {
+          "type": "object",
+          "description": "via",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "本地绝对路径",
+              "required": true
+            },
+            "layer": {
+              "type": "string",
+              "description": "图层名称"
+            },
+            "table_id": {
+              "type": "integer",
+              "description": "表编号"
+            },
+            "ids": {
+              "type": "array",
+              "description": "要素编号",
+              "items": {
+                "type": "integer",
+                "description": "FID"
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "via_result": {
+          "type": "result",
+          "description": "同会话图层结果或源几何快照"
+        },
+        "cost": {
+          "type": "string",
+          "description": "通行成本"
+        },
+        "k": {
+          "type": "integer",
+          "description": "设施数量"
+        },
+        "breaks": {
+          "type": "string",
+          "description": "累计阈值（逗号分隔）"
+        },
+        "width": {
+          "type": "number",
+          "description": "道路走廊半宽（米）"
+        },
+        "limit": {
+          "type": "number",
+          "description": "成本上限"
+        },
+        "supply": {
+          "type": "string",
+          "description": "供给字段"
+        },
+        "scale": {
+          "type": "number",
+          "description": "衰减尺度"
+        },
+        "population": {
+          "type": "string",
+          "description": "需求字段"
+        },
+        "point_crs": {
+          "type": "string",
+          "description": "所有内联坐标的坐标系，如 EPSG:4522。默认 EPSG:4326"
+        }
+      }
+    }
+  ]
+}

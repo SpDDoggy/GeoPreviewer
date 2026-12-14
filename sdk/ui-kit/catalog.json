@@ -1,0 +1,458 @@
+{
+  "apiVersion": "1",
+  "panelSchema": "../schemas/panel.schema.json",
+  "templates": [
+    {
+      "id": "uikit.starter",
+      "directory": "starter",
+      "panel": "inspector",
+      "runtime": "declarative"
+    },
+    {
+      "id": "uikit.gallery",
+      "directory": "gallery",
+      "panel": "inspector",
+      "runtime": "python"
+    },
+    {
+      "id": "uikit.adaptive",
+      "directory": "adaptive",
+      "panel": "inspector",
+      "runtime": "declarative"
+    }
+  ],
+  "controls": [
+    {
+      "type": "label",
+      "description": "静态标题。",
+      "permissions": [],
+      "example": {
+        "type": "label",
+        "text": "字段分布"
+      }
+    },
+    {
+      "type": "value",
+      "description": "只读上下文或结果。selection.count 跟随选择变化。",
+      "permissions": [
+        "selection.read"
+      ],
+      "example": {
+        "type": "value",
+        "label": "已选要素",
+        "bind": "selection.count"
+      }
+    },
+    {
+      "type": "text",
+      "description": "文本。where 作为 table.query 的可选筛选表达式。",
+      "permissions": [],
+      "example": {
+        "type": "text",
+        "label": "筛选条件",
+        "bind": "where"
+      }
+    },
+    {
+      "type": "number",
+      "description": "数值。初始为 0，分页时使用非负整数。",
+      "permissions": [],
+      "example": {
+        "type": "number",
+        "label": "起始行",
+        "bind": "offset"
+      }
+    },
+    {
+      "type": "checkbox",
+      "description": "布尔开关。初始为 false。",
+      "permissions": [],
+      "example": {
+        "type": "checkbox",
+        "label": "忽略空值",
+        "bind": "skip"
+      }
+    },
+    {
+      "type": "select",
+      "description": "单选项。初始为 options 的第一项。",
+      "permissions": [],
+      "example": {
+        "type": "select",
+        "label": "排序",
+        "bind": "order",
+        "options": [
+          "频次降序",
+          "字段值升序"
+        ]
+      }
+    },
+    {
+      "type": "layerPicker",
+      "description": "当前预览图层。返回 name、path、tableId。",
+      "permissions": [
+        "layers.read"
+      ],
+      "example": {
+        "type": "layerPicker",
+        "label": "图层",
+        "bind": "layer"
+      }
+    },
+    {
+      "type": "fieldPicker",
+      "description": "字段名。layer 引用前置图层选择器，可用 filter=numeric 限定数值字段。",
+      "permissions": [
+        "layers.read"
+      ],
+      "example": {
+        "type": "fieldPicker",
+        "label": "字段",
+        "bind": "field",
+        "layer": "$layer"
+      },
+      "requiresInput": [
+        "layer"
+      ]
+    },
+    {
+      "type": "button",
+      "description": "宿主按钮。权限随 command 变化，自定义命令需额外声明执行运行时。",
+      "permissions": [
+        "layers.read",
+        "table.query"
+      ],
+      "example": {
+        "type": "button",
+        "text": "读取属性",
+        "command": "table.query",
+        "variant": "primary"
+      }
+    },
+    {
+      "type": "group",
+      "description": "垂直分组。此例含两个关联选择器。",
+      "permissions": [
+        "layers.read"
+      ],
+      "example": {
+        "type": "group",
+        "label": "数据源",
+        "children": [
+          {
+            "type": "layerPicker",
+            "label": "图层",
+            "bind": "layer"
+          },
+          {
+            "type": "fieldPicker",
+            "label": "字段",
+            "bind": "field",
+            "layer": "$layer"
+          }
+        ]
+      }
+    },
+    {
+      "type": "dataGrid",
+      "description": "只读对象数组。此例使用 table.query 展平后的 records。",
+      "permissions": [
+        "layers.read",
+        "table.query"
+      ],
+      "example": {
+        "type": "dataGrid",
+        "bind": "result.records"
+      },
+      "resultExample": {
+        "records": [
+          {
+            "分区": "甲",
+            "总数": 12
+          }
+        ]
+      }
+    },
+    {
+      "type": "treeView",
+      "description": "树状结果。每个节点含 label 和可选的 children。",
+      "permissions": [],
+      "example": {
+        "type": "treeView",
+        "bind": "result.nodes"
+      },
+      "resultExample": {
+        "nodes": [
+          {
+            "label": "区域",
+            "children": [
+              {
+                "label": "甲"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "chart",
+      "description": "条形图结果。value 为有限数值。",
+      "permissions": [],
+      "example": {
+        "type": "chart",
+        "bind": "result.bars"
+      },
+      "resultExample": {
+        "bars": [
+          {
+            "label": "甲",
+            "value": 12
+          }
+        ]
+      }
+    },
+    {
+      "type": "tabs",
+      "description": "命名 group 作为页签。各页共享输入和结果。",
+      "permissions": [],
+      "example": {
+        "type": "tabs",
+        "children": [
+          {
+            "type": "group",
+            "label": "频次",
+            "children": [
+              {
+                "type": "chart",
+                "bind": "result.bars"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "label": "明细",
+            "children": [
+              {
+                "type": "dataGrid",
+                "bind": "result.records"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "label": "标签",
+            "children": [
+              {
+                "type": "treeView",
+                "bind": "result.nodes"
+              }
+            ]
+          }
+        ]
+      },
+      "resultExample": {
+        "bars": [
+          {
+            "label": "甲",
+            "value": 12
+          }
+        ],
+        "records": [
+          {
+            "分区": "甲",
+            "总数": 12
+          }
+        ],
+        "nodes": [
+          {
+            "label": "区域"
+          }
+        ]
+      }
+    },
+    {
+      "type": "filePicker",
+      "description": "本地文件绝对路径。控件本身不读取文件。",
+      "permissions": [],
+      "example": {
+        "type": "filePicker",
+        "text": "选择参考文件",
+        "bind": "reference"
+      }
+    },
+    {
+      "type": "colorPicker",
+      "description": "RGB 十六进制值。text 指定初始颜色。",
+      "permissions": [],
+      "example": {
+        "type": "colorPicker",
+        "label": "标签颜色",
+        "bind": "color",
+        "text": "#0063D1"
+      }
+    },
+    {
+      "type": "progress",
+      "description": "随命令自动显示。可选 bind 绑定到 result 下 0 至 100 的数值。",
+      "permissions": [],
+      "example": {
+        "type": "progress"
+      }
+    },
+    {
+      "type": "dialog",
+      "description": "弹窗与主面板共享输入和结果。text 同时用作按钮名和窗口标题。",
+      "permissions": [],
+      "example": {
+        "type": "dialog",
+        "text": "报表标签",
+        "children": [
+          {
+            "type": "colorPicker",
+            "label": "标签颜色",
+            "bind": "color",
+            "text": "#0063D1"
+          },
+          {
+            "type": "filePicker",
+            "text": "选择参考文件",
+            "bind": "reference"
+          }
+        ]
+      }
+    },
+    {
+      "type": "mapOverlay",
+      "description": "地图临时叠加。坐标必须采用当前显示坐标系。",
+      "permissions": [
+        "map.overlay"
+      ],
+      "example": {
+        "type": "mapOverlay",
+        "bind": "result.markers",
+        "label": "选中要素首点"
+      },
+      "resultExample": {
+        "markers": [
+          {
+            "type": "point",
+            "coordinates": [
+              {
+                "x": 116.2,
+                "y": 39.8
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "editableGrid",
+      "description": "按列名返回字符串对象数组。",
+      "permissions": [],
+      "example": {
+        "type": "editableGrid",
+        "label": "重分类",
+        "bind": "rows",
+        "options": [
+          "原值",
+          "目标值"
+        ]
+      }
+    },
+    {
+      "type": "multiSelect",
+      "description": "按选项顺序返回选中的字符串数组。",
+      "permissions": [],
+      "example": {
+        "type": "multiSelect",
+        "label": "要素类型",
+        "bind": "types",
+        "options": [
+          "点",
+          "线",
+          "面"
+        ]
+      }
+    },
+    {
+      "type": "dateTimePicker",
+      "description": "本地日期和时间，精确到分钟。",
+      "permissions": [],
+      "example": {
+        "type": "dateTimePicker",
+        "label": "日期时间",
+        "bind": "timestamp",
+        "text": "2026-12-01T08:30"
+      }
+    },
+    {
+      "type": "slider",
+      "description": "返回数字。",
+      "permissions": [],
+      "example": {
+        "type": "slider",
+        "label": "透明度",
+        "bind": "opacity",
+        "min": 0,
+        "max": 1,
+        "step": 0.05,
+        "text": "0.75"
+      }
+    },
+    {
+      "type": "folderPicker",
+      "description": "返回所选目录的本地绝对路径。",
+      "permissions": [],
+      "example": {
+        "type": "folderPicker",
+        "label": "输出目录",
+        "bind": "folder"
+      }
+    },
+    {
+      "type": "colorRampPicker",
+      "description": "内置色带，返回 id、name、colors。",
+      "permissions": [],
+      "example": {
+        "type": "colorRampPicker",
+        "label": "色带",
+        "bind": "ramp"
+      }
+    },
+    {
+      "type": "sqlEditor",
+      "description": "引用前置图层选择器插入字段，返回 WHERE 条件表达式。",
+      "permissions": [
+        "layers.read"
+      ],
+      "example": {
+        "type": "sqlEditor",
+        "label": "查询条件",
+        "bind": "where",
+        "layer": "$layer"
+      }
+    },
+    {
+      "type": "crsPicker",
+      "description": "返回坐标系标识，如 EPSG:4326。",
+      "permissions": [],
+      "example": {
+        "type": "crsPicker",
+        "label": "目标坐标系",
+        "bind": "target"
+      }
+    },
+    {
+      "type": "symbolPicker",
+      "description": "打开符号编辑器，返回样式数据。",
+      "permissions": [],
+      "example": {
+        "type": "symbolPicker",
+        "label": "点符号",
+        "bind": "symbol",
+        "geometry": "point"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "uikit.starter",
+  "name": "属性抽查",
+  "version": "1.0.0",
+  "apiVersion": "1",
+  "permissions": [
+    "layers.read",
+    "table.query"
+  ],
+  "contributes": {
+    "panels": [
+      {
+        "id": "inspector",
+        "title": "属性抽查",
+        "position": "right",
+        "modes": [
+          "map"
+        ],
+        "icon": "Diagnostics",
+        "view": "panel.json",
+        "menus": [
+          "layer"
+        ]
+      }
+    ]
+  }
+}

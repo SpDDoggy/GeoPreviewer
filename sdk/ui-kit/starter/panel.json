@@ -1,0 +1,38 @@
+{
+  "children": [
+    {
+      "type": "layerPicker",
+      "label": "图层",
+      "bind": "layer"
+    },
+    {
+      "type": "fieldPicker",
+      "label": "字段",
+      "bind": "field",
+      "layer": "$layer"
+    },
+    {
+      "type": "number",
+      "label": "起始行",
+      "bind": "offset"
+    },
+    {
+      "type": "button",
+      "text": "读取属性",
+      "command": "table.query",
+      "variant": "primary"
+    },
+    {
+      "type": "progress"
+    },
+    {
+      "type": "value",
+      "label": "总行数",
+      "bind": "result.total_rows"
+    },
+    {
+      "type": "dataGrid",
+      "bind": "result.records"
+    }
+  ]
+}

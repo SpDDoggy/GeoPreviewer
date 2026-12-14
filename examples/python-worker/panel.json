@@ -1,0 +1,7 @@
+{
+  "children": [
+    {"type": "number", "label": "面积（平方米）", "bind": "square_meters"},
+    {"type": "button", "text": "换算", "command": "hectares", "variant": "primary"},
+    {"type": "value", "label": "面积（公顷）", "bind": "result.hectares"}
+  ]
+}

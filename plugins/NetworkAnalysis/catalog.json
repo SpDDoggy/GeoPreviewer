@@ -1,0 +1,1787 @@
+[
+  {
+    "id": "shortest",
+    "title": "最短路径",
+    "group": "路径分析",
+    "icon": "BranchFork",
+    "help": "沿允许通行的道路最小化总距离。起终点按图层读取顺序配对，单个起点或终点可与多个点配对。结果含米数、分钟数和吸附距离。",
+    "keywords": "shortest",
+    "command": "execute",
+    "parameters": [
+      {
+        "key": "roads",
+        "label": "道路图层",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "origins",
+        "label": "起点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "destinations",
+        "label": "终点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "barriers",
+        "label": "障碍点",
+        "type": "layer",
+        "required": false,
+        "pick": true,
+        "advanced": true
+      },
+      {
+        "key": "tolerance",
+        "label": "最大吸附距离（米）",
+        "type": "number",
+        "required": true,
+        "value": "100",
+        "advanced": true
+      },
+      {
+        "key": "cgcs_approx",
+        "label": "近似对齐 WGS84 与 CGCS2000",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "speed",
+        "label": "默认速度（千米/小时）",
+        "type": "number",
+        "required": true,
+        "value": "40",
+        "advanced": true
+      },
+      {
+        "key": "speed_field",
+        "label": "速度字段（千米/小时）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "direction_field",
+        "label": "方向字段（双向 0，顺向 1，逆向 -1）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "intersections",
+        "label": "在同层交点打断",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "level_field",
+        "label": "道路层级字段",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "fastest",
+    "title": "最快路径",
+    "group": "路径分析",
+    "icon": "WindDirection",
+    "help": "最小化通行时间，速度为千米/小时。未选字段、空值或零值使用默认速度。结果不含实时拥堵和路口等待。",
+    "keywords": "fastest",
+    "command": "execute",
+    "parameters": [
+      {
+        "key": "roads",
+        "label": "道路图层",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "origins",
+        "label": "起点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "destinations",
+        "label": "终点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "barriers",
+        "label": "障碍点",
+        "type": "layer",
+        "required": false,
+        "pick": true,
+        "advanced": true
+      },
+      {
+        "key": "tolerance",
+        "label": "最大吸附距离（米）",
+        "type": "number",
+        "required": true,
+        "value": "100",
+        "advanced": true
+      },
+      {
+        "key": "cgcs_approx",
+        "label": "近似对齐 WGS84 与 CGCS2000",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "speed",
+        "label": "默认速度（千米/小时）",
+        "type": "number",
+        "required": true,
+        "value": "40",
+        "advanced": true
+      },
+      {
+        "key": "speed_field",
+        "label": "速度字段（千米/小时）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "direction_field",
+        "label": "方向字段（双向 0，顺向 1，逆向 -1）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "intersections",
+        "label": "在同层交点打断",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "level_field",
+        "label": "道路层级字段",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "via",
+    "title": "途经点路径",
+    "group": "路径分析",
+    "icon": "Dataflows",
+    "help": "从一个起点依次经过所有途经点，到达一个终点。按拾取或数据读取顺序通行，不调整顺序。",
+    "keywords": "via",
+    "command": "execute",
+    "parameters": [
+      {
+        "key": "roads",
+        "label": "道路图层",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "origins",
+        "label": "起点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "via",
+        "label": "途经点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "destinations",
+        "label": "终点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "cost",
+        "label": "通行成本",
+        "type": "choice",
+        "required": true,
+        "value": "距离（米）",
+        "options": [
+          "距离（米）",
+          "时间（分钟）"
+        ]
+      },
+      {
+        "key": "barriers",
+        "label": "障碍点",
+        "type": "layer",
+        "required": false,
+        "pick": true,
+        "advanced": true
+      },
+      {
+        "key": "tolerance",
+        "label": "最大吸附距离（米）",
+        "type": "number",
+        "required": true,
+        "value": "100",
+        "advanced": true
+      },
+      {
+        "key": "cgcs_approx",
+        "label": "近似对齐 WGS84 与 CGCS2000",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "speed",
+        "label": "默认速度（千米/小时）",
+        "type": "number",
+        "required": true,
+        "value": "40",
+        "advanced": true
+      },
+      {
+        "key": "speed_field",
+        "label": "速度字段（千米/小时）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "direction_field",
+        "label": "方向字段（双向 0，顺向 1，逆向 -1）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "intersections",
+        "label": "在同层交点打断",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "level_field",
+        "label": "道路层级字段",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "alternative",
+    "title": "备选路径",
+    "group": "路径分析",
+    "icon": "Relationship",
+    "help": "计算最优路线及另一条最优的不同路线。逐段排除首选路线的边，允许共用部分道路。仅支持单对起终点，首选路线最多 500 段。",
+    "keywords": "alternative",
+    "command": "execute",
+    "parameters": [
+      {
+        "key": "roads",
+        "label": "道路图层",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "origins",
+        "label": "起点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "destinations",
+        "label": "终点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "cost",
+        "label": "通行成本",
+        "type": "choice",
+        "required": true,
+        "value": "距离（米）",
+        "options": [
+          "距离（米）",
+          "时间（分钟）"
+        ]
+      },
+      {
+        "key": "barriers",
+        "label": "障碍点",
+        "type": "layer",
+        "required": false,
+        "pick": true,
+        "advanced": true
+      },
+      {
+        "key": "tolerance",
+        "label": "最大吸附距离（米）",
+        "type": "number",
+        "required": true,
+        "value": "100",
+        "advanced": true
+      },
+      {
+        "key": "cgcs_approx",
+        "label": "近似对齐 WGS84 与 CGCS2000",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "speed",
+        "label": "默认速度（千米/小时）",
+        "type": "number",
+        "required": true,
+        "value": "40",
+        "advanced": true
+      },
+      {
+        "key": "speed_field",
+        "label": "速度字段（千米/小时）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "direction_field",
+        "label": "方向字段（双向 0，顺向 1，逆向 -1）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "intersections",
+        "label": "在同层交点打断",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "level_field",
+        "label": "道路层级字段",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "nearest",
+    "title": "最近设施",
+    "group": "设施与服务区",
+    "icon": "SearchNearby",
+    "help": "从每个起点向可达设施行驶，按路网成本排序并输出前 N 条路径。不可达设施不参与排名。",
+    "keywords": "nearest",
+    "command": "execute",
+    "parameters": [
+      {
+        "key": "roads",
+        "label": "道路图层",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "origins",
+        "label": "起点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "destinations",
+        "label": "设施点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "cost",
+        "label": "通行成本",
+        "type": "choice",
+        "required": true,
+        "value": "时间（分钟）",
+        "options": [
+          "距离（米）",
+          "时间（分钟）"
+        ]
+      },
+      {
+        "key": "k",
+        "label": "设施数量",
+        "type": "integer",
+        "required": true,
+        "value": "1"
+      },
+      {
+        "key": "barriers",
+        "label": "障碍点",
+        "type": "layer",
+        "required": false,
+        "pick": true,
+        "advanced": true
+      },
+      {
+        "key": "tolerance",
+        "label": "最大吸附距离（米）",
+        "type": "number",
+        "required": true,
+        "value": "100",
+        "advanced": true
+      },
+      {
+        "key": "cgcs_approx",
+        "label": "近似对齐 WGS84 与 CGCS2000",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "speed",
+        "label": "默认速度（千米/小时）",
+        "type": "number",
+        "required": true,
+        "value": "40",
+        "advanced": true
+      },
+      {
+        "key": "speed_field",
+        "label": "速度字段（千米/小时）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "direction_field",
+        "label": "方向字段（双向 0，顺向 1，逆向 -1）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "intersections",
+        "label": "在同层交点打断",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "level_field",
+        "label": "道路层级字段",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "reachable",
+    "title": "可达路段",
+    "group": "设施与服务区",
+    "icon": "LineStyle",
+    "help": "从每个设施沿允许方向出发，按阈值截取可达道路。每级为累计覆盖范围，边界按剩余成本插值。",
+    "keywords": "reachable",
+    "command": "execute",
+    "parameters": [
+      {
+        "key": "roads",
+        "label": "道路图层",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "origins",
+        "label": "设施点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "cost",
+        "label": "通行成本",
+        "type": "choice",
+        "required": true,
+        "value": "时间（分钟）",
+        "options": [
+          "距离（米）",
+          "时间（分钟）"
+        ]
+      },
+      {
+        "key": "breaks",
+        "label": "累计阈值（逗号分隔）",
+        "type": "text",
+        "required": true,
+        "value": "5,10,15"
+      },
+      {
+        "key": "barriers",
+        "label": "障碍点",
+        "type": "layer",
+        "required": false,
+        "pick": true,
+        "advanced": true
+      },
+      {
+        "key": "tolerance",
+        "label": "最大吸附距离（米）",
+        "type": "number",
+        "required": true,
+        "value": "100",
+        "advanced": true
+      },
+      {
+        "key": "cgcs_approx",
+        "label": "近似对齐 WGS84 与 CGCS2000",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "speed",
+        "label": "默认速度（千米/小时）",
+        "type": "number",
+        "required": true,
+        "value": "40",
+        "advanced": true
+      },
+      {
+        "key": "speed_field",
+        "label": "速度字段（千米/小时）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "direction_field",
+        "label": "方向字段（双向 0，顺向 1，逆向 -1）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "intersections",
+        "label": "在同层交点打断",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "level_field",
+        "label": "道路层级字段",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "service",
+    "title": "等时圈 / 等距圈",
+    "group": "设施与服务区",
+    "icon": "CircleRing",
+    "help": "按多级阈值截取出行可达路段，按指定半宽缓冲并融合，生成累计覆盖面。面代表道路走廊，不代表沿线所有地块可通行。",
+    "keywords": "service",
+    "command": "execute",
+    "parameters": [
+      {
+        "key": "roads",
+        "label": "道路图层",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "origins",
+        "label": "设施点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "cost",
+        "label": "通行成本",
+        "type": "choice",
+        "required": true,
+        "value": "时间（分钟）",
+        "options": [
+          "距离（米）",
+          "时间（分钟）"
+        ]
+      },
+      {
+        "key": "breaks",
+        "label": "累计阈值（逗号分隔）",
+        "type": "text",
+        "required": true,
+        "value": "5,10,15"
+      },
+      {
+        "key": "width",
+        "label": "道路走廊半宽（米）",
+        "type": "number",
+        "required": true,
+        "value": "50"
+      },
+      {
+        "key": "barriers",
+        "label": "障碍点",
+        "type": "layer",
+        "required": false,
+        "pick": true,
+        "advanced": true
+      },
+      {
+        "key": "tolerance",
+        "label": "最大吸附距离（米）",
+        "type": "number",
+        "required": true,
+        "value": "100",
+        "advanced": true
+      },
+      {
+        "key": "cgcs_approx",
+        "label": "近似对齐 WGS84 与 CGCS2000",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "speed",
+        "label": "默认速度（千米/小时）",
+        "type": "number",
+        "required": true,
+        "value": "40",
+        "advanced": true
+      },
+      {
+        "key": "speed_field",
+        "label": "速度字段（千米/小时）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "direction_field",
+        "label": "方向字段（双向 0，顺向 1，逆向 -1）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "intersections",
+        "label": "在同层交点打断",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "level_field",
+        "label": "道路层级字段",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "od",
+    "title": "OD 成本矩阵",
+    "group": "设施与服务区",
+    "icon": "Table",
+    "help": "计算全部起终点组合。用直线表示联系，起终点有重合时改用起点表示。字段为实际路网距离和时间。不可达组合保留，成本为空。",
+    "keywords": "od",
+    "command": "execute",
+    "parameters": [
+      {
+        "key": "roads",
+        "label": "道路图层",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "origins",
+        "label": "起点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "destinations",
+        "label": "终点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "cost",
+        "label": "通行成本",
+        "type": "choice",
+        "required": true,
+        "value": "距离（米）",
+        "options": [
+          "距离（米）",
+          "时间（分钟）"
+        ]
+      },
+      {
+        "key": "barriers",
+        "label": "障碍点",
+        "type": "layer",
+        "required": false,
+        "pick": true,
+        "advanced": true
+      },
+      {
+        "key": "tolerance",
+        "label": "最大吸附距离（米）",
+        "type": "number",
+        "required": true,
+        "value": "100",
+        "advanced": true
+      },
+      {
+        "key": "cgcs_approx",
+        "label": "近似对齐 WGS84 与 CGCS2000",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "speed",
+        "label": "默认速度（千米/小时）",
+        "type": "number",
+        "required": true,
+        "value": "40",
+        "advanced": true
+      },
+      {
+        "key": "speed_field",
+        "label": "速度字段（千米/小时）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "direction_field",
+        "label": "方向字段（双向 0，顺向 1，逆向 -1）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "intersections",
+        "label": "在同层交点打断",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "level_field",
+        "label": "道路层级字段",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "build",
+    "title": "构建路网",
+    "group": "路网构建",
+    "icon": "MapLayers",
+    "help": "将线要素拆成有向通行路段，记录节点、长度、时间、方向和原始要素编号。默认仅连接共享顶点。立交应设置层级字段。",
+    "keywords": "build",
+    "command": "execute",
+    "parameters": [
+      {
+        "key": "roads",
+        "label": "道路图层",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "speed",
+        "label": "默认速度（千米/小时）",
+        "type": "number",
+        "required": true,
+        "value": "40",
+        "advanced": true
+      },
+      {
+        "key": "speed_field",
+        "label": "速度字段（千米/小时）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "direction_field",
+        "label": "方向字段（双向 0，顺向 1，逆向 -1）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "intersections",
+        "label": "在同层交点打断",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "level_field",
+        "label": "道路层级字段",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "nodes",
+    "title": "路网节点",
+    "group": "路网构建",
+    "icon": "LocationDot",
+    "help": "输出吸附前的路网节点，记录相邻边数、入度、出度及弱连通分量编号。",
+    "keywords": "nodes",
+    "command": "execute",
+    "parameters": [
+      {
+        "key": "roads",
+        "label": "道路图层",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "speed",
+        "label": "默认速度（千米/小时）",
+        "type": "number",
+        "required": true,
+        "value": "40",
+        "advanced": true
+      },
+      {
+        "key": "speed_field",
+        "label": "速度字段（千米/小时）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "direction_field",
+        "label": "方向字段（双向 0，顺向 1，逆向 -1）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "intersections",
+        "label": "在同层交点打断",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "level_field",
+        "label": "道路层级字段",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "deadends",
+    "title": "悬挂端点检查",
+    "group": "路网构建",
+    "icon": "Warning",
+    "help": "找出仅连接一条路段的端点。真实尽头与疑似断点都会保留，需结合道路情况判断。",
+    "keywords": "deadends",
+    "command": "execute",
+    "parameters": [
+      {
+        "key": "roads",
+        "label": "道路图层",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "speed",
+        "label": "默认速度（千米/小时）",
+        "type": "number",
+        "required": true,
+        "value": "40",
+        "advanced": true
+      },
+      {
+        "key": "speed_field",
+        "label": "速度字段（千米/小时）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "direction_field",
+        "label": "方向字段（双向 0，顺向 1，逆向 -1）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "intersections",
+        "label": "在同层交点打断",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "level_field",
+        "label": "道路层级字段",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "components",
+    "title": "连通分量",
+    "group": "路网构建",
+    "icon": "GroupObject",
+    "help": "忽略方向划分弱连通分量，按原路段输出分量编号、分量路段数量及总长度。",
+    "keywords": "components",
+    "command": "execute",
+    "parameters": [
+      {
+        "key": "roads",
+        "label": "道路图层",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "speed",
+        "label": "默认速度（千米/小时）",
+        "type": "number",
+        "required": true,
+        "value": "40",
+        "advanced": true
+      },
+      {
+        "key": "speed_field",
+        "label": "速度字段（千米/小时）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "direction_field",
+        "label": "方向字段（双向 0，顺向 1，逆向 -1）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "intersections",
+        "label": "在同层交点打断",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "level_field",
+        "label": "道路层级字段",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "cumulative",
+    "title": "累积机会",
+    "group": "可达性",
+    "icon": "TableTotalRow",
+    "help": "统计各需求点成本上限以内的设施数量。选择供给字段后，同时累计可达的供给量。",
+    "keywords": "cumulative",
+    "command": "execute",
+    "parameters": [
+      {
+        "key": "roads",
+        "label": "道路图层",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "origins",
+        "label": "需求点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "destinations",
+        "label": "设施点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "cost",
+        "label": "通行成本",
+        "type": "choice",
+        "required": true,
+        "value": "时间（分钟）",
+        "options": [
+          "距离（米）",
+          "时间（分钟）"
+        ]
+      },
+      {
+        "key": "limit",
+        "label": "成本上限",
+        "type": "number",
+        "required": true,
+        "value": "15"
+      },
+      {
+        "key": "supply",
+        "label": "供给字段",
+        "type": "field",
+        "required": false,
+        "source": "destinations",
+        "advanced": true
+      },
+      {
+        "key": "barriers",
+        "label": "障碍点",
+        "type": "layer",
+        "required": false,
+        "pick": true,
+        "advanced": true
+      },
+      {
+        "key": "tolerance",
+        "label": "最大吸附距离（米）",
+        "type": "number",
+        "required": true,
+        "value": "100",
+        "advanced": true
+      },
+      {
+        "key": "cgcs_approx",
+        "label": "近似对齐 WGS84 与 CGCS2000",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "speed",
+        "label": "默认速度（千米/小时）",
+        "type": "number",
+        "required": true,
+        "value": "40",
+        "advanced": true
+      },
+      {
+        "key": "speed_field",
+        "label": "速度字段（千米/小时）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "direction_field",
+        "label": "方向字段（双向 0，顺向 1，逆向 -1）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "intersections",
+        "label": "在同层交点打断",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "level_field",
+        "label": "道路层级字段",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "gravity",
+    "title": "重力可达性",
+    "group": "可达性",
+    "icon": "AreaChart",
+    "help": "将可达设施供给量按 exp(−成本/衰减尺度) 加权求和。尺度与当前成本单位一致。无供给字段时每处供给按 1 计算。",
+    "keywords": "gravity",
+    "command": "execute",
+    "parameters": [
+      {
+        "key": "roads",
+        "label": "道路图层",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "origins",
+        "label": "需求点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "destinations",
+        "label": "设施点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "cost",
+        "label": "通行成本",
+        "type": "choice",
+        "required": true,
+        "value": "时间（分钟）",
+        "options": [
+          "距离（米）",
+          "时间（分钟）"
+        ]
+      },
+      {
+        "key": "limit",
+        "label": "成本上限",
+        "type": "number",
+        "required": true,
+        "value": "15"
+      },
+      {
+        "key": "supply",
+        "label": "供给字段",
+        "type": "field",
+        "required": false,
+        "source": "destinations",
+        "advanced": true
+      },
+      {
+        "key": "scale",
+        "label": "衰减尺度",
+        "type": "number",
+        "required": true,
+        "value": "10"
+      },
+      {
+        "key": "barriers",
+        "label": "障碍点",
+        "type": "layer",
+        "required": false,
+        "pick": true,
+        "advanced": true
+      },
+      {
+        "key": "tolerance",
+        "label": "最大吸附距离（米）",
+        "type": "number",
+        "required": true,
+        "value": "100",
+        "advanced": true
+      },
+      {
+        "key": "cgcs_approx",
+        "label": "近似对齐 WGS84 与 CGCS2000",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "speed",
+        "label": "默认速度（千米/小时）",
+        "type": "number",
+        "required": true,
+        "value": "40",
+        "advanced": true
+      },
+      {
+        "key": "speed_field",
+        "label": "速度字段（千米/小时）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "direction_field",
+        "label": "方向字段（双向 0，顺向 1，逆向 -1）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "intersections",
+        "label": "在同层交点打断",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "level_field",
+        "label": "道路层级字段",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "two_step",
+    "title": "两步移动搜索法",
+    "group": "可达性",
+    "icon": "TableLink",
+    "help": "先将设施供给除以阈值内可到达该设施的总需求，再对每个需求点求和。两个步骤都使用需求点到设施的有向成本。",
+    "keywords": "two step",
+    "command": "execute",
+    "parameters": [
+      {
+        "key": "roads",
+        "label": "道路图层",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "origins",
+        "label": "需求点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "destinations",
+        "label": "设施点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "cost",
+        "label": "通行成本",
+        "type": "choice",
+        "required": true,
+        "value": "时间（分钟）",
+        "options": [
+          "距离（米）",
+          "时间（分钟）"
+        ]
+      },
+      {
+        "key": "limit",
+        "label": "成本上限",
+        "type": "number",
+        "required": true,
+        "value": "15"
+      },
+      {
+        "key": "population",
+        "label": "需求字段",
+        "type": "field",
+        "required": true,
+        "source": "origins",
+        "advanced": false
+      },
+      {
+        "key": "supply",
+        "label": "供给字段",
+        "type": "field",
+        "required": true,
+        "source": "destinations",
+        "advanced": false
+      },
+      {
+        "key": "barriers",
+        "label": "障碍点",
+        "type": "layer",
+        "required": false,
+        "pick": true,
+        "advanced": true
+      },
+      {
+        "key": "tolerance",
+        "label": "最大吸附距离（米）",
+        "type": "number",
+        "required": true,
+        "value": "100",
+        "advanced": true
+      },
+      {
+        "key": "cgcs_approx",
+        "label": "近似对齐 WGS84 与 CGCS2000",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "speed",
+        "label": "默认速度（千米/小时）",
+        "type": "number",
+        "required": true,
+        "value": "40",
+        "advanced": true
+      },
+      {
+        "key": "speed_field",
+        "label": "速度字段（千米/小时）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "direction_field",
+        "label": "方向字段（双向 0，顺向 1，逆向 -1）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "intersections",
+        "label": "在同层交点打断",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "level_field",
+        "label": "道路层级字段",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "detour",
+    "title": "道路中断影响",
+    "group": "中断与绕行",
+    "icon": "BorderDash",
+    "help": "逐对比较封闭前后的最优路径。障碍点封闭最近的路段。中断后不可达时保留原路线并标记 disconnected，原本不可达的组合不绘制。",
+    "keywords": "detour",
+    "command": "execute",
+    "parameters": [
+      {
+        "key": "roads",
+        "label": "道路图层",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "origins",
+        "label": "起点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "destinations",
+        "label": "终点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "barriers",
+        "label": "中断点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "cost",
+        "label": "通行成本",
+        "type": "choice",
+        "required": true,
+        "value": "距离（米）",
+        "options": [
+          "距离（米）",
+          "时间（分钟）"
+        ]
+      },
+      {
+        "key": "tolerance",
+        "label": "最大吸附距离（米）",
+        "type": "number",
+        "required": true,
+        "value": "100",
+        "advanced": true
+      },
+      {
+        "key": "cgcs_approx",
+        "label": "近似对齐 WGS84 与 CGCS2000",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "speed",
+        "label": "默认速度（千米/小时）",
+        "type": "number",
+        "required": true,
+        "value": "40",
+        "advanced": true
+      },
+      {
+        "key": "speed_field",
+        "label": "速度字段（千米/小时）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "direction_field",
+        "label": "方向字段（双向 0，顺向 1，逆向 -1）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "intersections",
+        "label": "在同层交点打断",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "level_field",
+        "label": "道路层级字段",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "median",
+    "title": "最小总成本选址",
+    "group": "选址与配送",
+    "icon": "MapPin",
+    "help": "从候选点中选取指定数量的设施，最小化各需求点到最近设施的需求加权总成本。穷举求解，所有需求点必须可达。",
+    "keywords": "median",
+    "command": "execute",
+    "parameters": [
+      {
+        "key": "roads",
+        "label": "道路图层",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "origins",
+        "label": "需求点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "destinations",
+        "label": "候选点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "cost",
+        "label": "通行成本",
+        "type": "choice",
+        "required": true,
+        "value": "时间（分钟）",
+        "options": [
+          "距离（米）",
+          "时间（分钟）"
+        ]
+      },
+      {
+        "key": "k",
+        "label": "选址数量",
+        "type": "integer",
+        "required": true,
+        "value": "1"
+      },
+      {
+        "key": "population",
+        "label": "需求权重字段",
+        "type": "field",
+        "required": false,
+        "source": "origins",
+        "advanced": true
+      },
+      {
+        "key": "barriers",
+        "label": "障碍点",
+        "type": "layer",
+        "required": false,
+        "pick": true,
+        "advanced": true
+      },
+      {
+        "key": "tolerance",
+        "label": "最大吸附距离（米）",
+        "type": "number",
+        "required": true,
+        "value": "100",
+        "advanced": true
+      },
+      {
+        "key": "cgcs_approx",
+        "label": "近似对齐 WGS84 与 CGCS2000",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "speed",
+        "label": "默认速度（千米/小时）",
+        "type": "number",
+        "required": true,
+        "value": "40",
+        "advanced": true
+      },
+      {
+        "key": "speed_field",
+        "label": "速度字段（千米/小时）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "direction_field",
+        "label": "方向字段（双向 0，顺向 1，逆向 -1）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "intersections",
+        "label": "在同层交点打断",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "level_field",
+        "label": "道路层级字段",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      }
+    ]
+  },
+  {
+    "id": "tour",
+    "title": "最优往返路线",
+    "group": "选址与配送",
+    "icon": "History",
+    "help": "从一个起点出发，访问全部站点后返回起点。使用有向路网成本精确求解，最多 12 个站点。按访问顺序输出各段路径。",
+    "keywords": "tour",
+    "command": "execute",
+    "parameters": [
+      {
+        "key": "roads",
+        "label": "道路图层",
+        "type": "layer",
+        "required": true
+      },
+      {
+        "key": "origins",
+        "label": "起点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "destinations",
+        "label": "站点",
+        "type": "layer",
+        "required": true,
+        "pick": true
+      },
+      {
+        "key": "cost",
+        "label": "通行成本",
+        "type": "choice",
+        "required": true,
+        "value": "距离（米）",
+        "options": [
+          "距离（米）",
+          "时间（分钟）"
+        ]
+      },
+      {
+        "key": "barriers",
+        "label": "障碍点",
+        "type": "layer",
+        "required": false,
+        "pick": true,
+        "advanced": true
+      },
+      {
+        "key": "tolerance",
+        "label": "最大吸附距离（米）",
+        "type": "number",
+        "required": true,
+        "value": "100",
+        "advanced": true
+      },
+      {
+        "key": "cgcs_approx",
+        "label": "近似对齐 WGS84 与 CGCS2000",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "speed",
+        "label": "默认速度（千米/小时）",
+        "type": "number",
+        "required": true,
+        "value": "40",
+        "advanced": true
+      },
+      {
+        "key": "speed_field",
+        "label": "速度字段（千米/小时）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "direction_field",
+        "label": "方向字段（双向 0，顺向 1，逆向 -1）",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      },
+      {
+        "key": "intersections",
+        "label": "在同层交点打断",
+        "type": "bool",
+        "required": true,
+        "value": "false",
+        "advanced": true
+      },
+      {
+        "key": "level_field",
+        "label": "道路层级字段",
+        "type": "field",
+        "required": false,
+        "source": "roads",
+        "advanced": true
+      }
+    ]
+  }
+]
