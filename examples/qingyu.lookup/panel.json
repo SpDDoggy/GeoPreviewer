@@ -1,0 +1,10 @@
+{
+  "children": [
+    {"type": "layerPicker", "label": "图层", "bind": "layer"},
+    {"type": "sqlEditor", "label": "筛选条件", "bind": "where", "layer": "$layer"},
+    {"type": "button", "text": "查询图斑", "command": "table.query", "variant": "primary"},
+    {"type": "value", "label": "查询结果", "bind": "result.total_rows"},
+    {"type": "dataGrid", "bind": "result.records"},
+    {"type": "value", "label": "地图已选", "bind": "selection.count"}
+  ]
+}
