@@ -1,23 +1,23 @@
 {
   "schemaVersion": 1,
-  "version": "5.0.1",
+  "version": "5.0.2",
   "releaseChannel": "stable",
-  "buildNumber": 20261215035157,
-  "releaseNotes": "# GeoPreviewer 5.0.1 更新日志\n\n2026 年 12 月 15 日 · Windows x64 · 构建号 20261215035157\n\n## 布局编辑\n\n- 拖动「图纸元素」列表左侧的点阵即可调整叠放顺序。列表越靠上，元素越靠前。支持多选、整组移动和撤销。\n- 工具栏新增「自动选择」。关闭后，在右侧列表选中元素，从图纸任意位置拖动都能移动它。正常退出后会记住这项设置。\n- 按住 Ctrl 单击可临时选取指针下的元素。按住 Alt 在同一位置连续单击，可依次选中相互遮挡的元素。下层元素的选框和控制点也能显示在最前面。\n- 修复激活视图后文字、图片和图例遮挡地图操作的问题。指针停在这些元素上时，仍可平移和缩放地图。\n- 在图纸上右键选择「复制布局为图片」，或按 Ctrl + Shift + C，按当前导出分辨率复制整页。图片不含选框和编辑控制点。\n\n## AI 连接\n\n- MCP 新增轻量和常规两种连接模式，可按需查找工具和读取参数，减少预先加载的工具说明。原有连接默认继续使用完整模式。\n",
+  "buildNumber": 20261215051155,
+  "releaseNotes": "# GeoPreviewer 5.0.2 更新日志\n\n2026 年 12 月 15 日 · Windows x64 · 构建号 20261215051155\n\n## 布局编辑\n\n- 修复点击「取消激活地图框」后回到上一次视图的问题。平移或缩放后退出地图框，图纸会保留当前范围、比例尺和画面，无需再点「同步当前视图」。\n\n## GeoBridge 插件支持\n\n- 主程序新增文档数据源接口。单独安装并启用 GeoBridge 0.5.0 后，可以在目录中修复断链图层、打开 MXD 布局，并将可识别的 WMTS 服务添加到底图。\n- 导入布局时保留原纸张尺寸和方向。多地图框布局可分别调整主图和附图的视图范围，保存后重新打开仍保留各自的范围。\n\n## FileGDB\n\n- 修复部分圆弧被显示为直线、圆形面显示不完整的问题。预览、局部放大和要素选择会沿圆弧处理，原始数据保持不变。\n\n## AI 连接\n\n- 新建 MCP 连接默认提供 12 个常用工具和 3 个按需入口，采用精简结果。升级保留已有连接设置。\n- 先读取图层索引，再按需获取完整字段和坐标系。属性表按列组织，支持本地统计和会话内复用数据源编号，减少重复发送的数据。\n- 支持用「字段统计」「查询属性」「布局导出」等中文短语查找工具。空间分析和路网插件的算法目录支持按关键词筛选。\n",
   "packages": [
     {
       "rid": "win-x64",
       "deploymentMode": "self-contained",
-      "url": "https://github.com/SpDDoggy/GeoPreviewer-Releases/releases/download/v5.0.1-stable.20261215035157/GeoPreviewer-5.0.1-stable.20261215035157-win-x64-self-contained-setup.exe",
-      "size": 78534342,
-      "sha256": "9fcfdd6becdeb348e709c9670fe50a7f592cd4708c71a5836a55307d66e942d1"
+      "url": "https://github.com/SpDDoggy/GeoPreviewer-Releases/releases/download/v5.0.2-stable.20261215051155/GeoPreviewer-5.0.2-stable.20261215051155-win-x64-self-contained-setup.exe",
+      "size": 78590133,
+      "sha256": "0988d57d744646147ec79a77cac7c951d2c3479e6073ac4dc46d8deae77f8f72"
     },
     {
       "rid": "win-x64",
       "deploymentMode": "framework-dependent",
-      "url": "https://github.com/SpDDoggy/GeoPreviewer-Releases/releases/download/v5.0.1-stable.20261215035157/GeoPreviewer-5.0.1-stable.20261215035157-win-x64-self-contained-setup.exe",
-      "size": 78534342,
-      "sha256": "9fcfdd6becdeb348e709c9670fe50a7f592cd4708c71a5836a55307d66e942d1"
+      "url": "https://github.com/SpDDoggy/GeoPreviewer-Releases/releases/download/v5.0.2-stable.20261215051155/GeoPreviewer-5.0.2-stable.20261215051155-win-x64-self-contained-setup.exe",
+      "size": 78590133,
+      "sha256": "0988d57d744646147ec79a77cac7c951d2c3479e6073ac4dc46d8deae77f8f72"
     }
   ]
 }
