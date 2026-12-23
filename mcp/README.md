@@ -1,6 +1,6 @@
 # GeoPreviewer MCP
 
-用标准输入输出连接 MCP 客户端和本机 GeoPreviewer。服务提供会话管理、工具发现、插件校验和任务调用。读取 GIS 数据、渲染地图与导出版面需要配套的 **Windows x64 GeoPreviewer 5.0**。当前公开下载的 4.3.0 不包含该宿主。
+用标准输入输出连接 MCP 客户端和本机 GeoPreviewer。服务提供会话管理、工具发现、插件校验和任务调用。读取 GIS 数据、渲染地图与导出版面需要配套的 **Windows x64 GeoPreviewer 5.0**。[下载 Windows x64 稳定版](https://github.com/SpDDoggy/GeoPreviewer/releases/latest)。
 
 [客户端接入与查询示例](../docs/developers.md) · [工具指南](../sdk/mcp-guide.md) · [插件工具](../sdk/mcp.md) · [批量制图](../sdk/symbology.md)
 

@@ -1,10 +1,14 @@
 # 更新日志
 
-[GeoPreviewer](README.md)　·　[English](README.en.md)　·　[所有正式版本](https://github.com/SpDDoggy/GeoPreviewer/releases)
+[GeoPreviewer](README.zh-CN.md)　·　[English](README.md)　·　[所有正式版本](https://github.com/SpDDoggy/GeoPreviewer/releases)
 
-## 5.0 · 功能预览
+## [5.0.2](https://github.com/SpDDoggy/GeoPreviewer/releases/tag/v5.0.2-stable.20261215052506) · 2026-12-15
 
-5.0 尚未发布。当前 Windows x64 稳定版为 [4.3.0](https://github.com/SpDDoggy/GeoPreviewer/releases/tag/v4.3.0-stable.20261109002000)。
+- 内置 GeoBridge，可直接打开 MXD、LYR 和 LYRX，修复断链图层并导入 MXD 布局。
+- 退出地图框时保留当前视图，修复部分 FileGDB 圆弧和圆形面的显示问题。
+- 新建 MCP 连接默认提供 12 个常用工具和 3 个按需入口，支持用中文短语查找工具。
+
+## 5.0 · 功能概览
 
 ### 数据目录、地图和属性表
 
@@ -34,7 +38,7 @@
 
 [上手指南](docs/workbench.md)　·　[青屿河湾教程](docs/quickstart.md)　·　[格式范围](docs/formats.md)
 
-## 4.3.0 · 当前稳定版
+## 4.3.0
 
 - 增加 GeoPackage 矢量、普通表和栅格读取，可独立设置栅格表的波段、拉伸和色带。
 - 支持从 CSV / TXT 导入坐标点，选择编码、分隔符、表头、X/Y 字段与坐标系。保留原字段和来源行号。

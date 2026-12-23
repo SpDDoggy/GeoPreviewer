@@ -1,6 +1,6 @@
 # 检查一份地理数据库
 
-[GeoPreviewer 5.0 功能预览](../README.md) · [自己生成示例 GDB](../examples/atlas/)
+[GeoPreviewer 5.0](../README.zh-CN.md) · [自己生成示例 GDB](../examples/atlas/)
 
 ## 打开整个目录
 

@@ -24,4 +24,4 @@
 
 You can make a one-time contribution through WeChat Pay or Alipay above. Choose any amount and check the recipient in your payment app before confirming. Your support helps Wangcai maintain GeoPreviewer, test large datasets and improve open-source plugins.
 
-[返回首页](../README.md) · [English](../README.en.md)
+[返回首页](../README.zh-CN.md) · [English](../README.md)

@@ -1,4 +1,4 @@
-[GeoPreviewer](../README.md)　/　5.0 功能预览　/　青屿河湾
+[GeoPreviewer](../README.zh-CN.md)　/　5.0　/　青屿河湾
 
 # 把一份用地数据做成专题地图
 
@@ -67,4 +67,4 @@
 
 [![青屿河湾用地分布图](../assets/showcase/qingyu-map.png)](../assets/showcase/qingyu-map.png)
 
-[返回主页](../README.md)　·　[格式与导出](formats.md)　·　[用 MCP 完成同一项查询](developers.md)
+[返回主页](../README.zh-CN.md)　·　[格式与导出](formats.md)　·　[用 MCP 完成同一项查询](developers.md)

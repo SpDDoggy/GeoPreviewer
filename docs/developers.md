@@ -1,4 +1,4 @@
-[GeoPreviewer](../README.md)　/　5.0 功能预览　/　开发者指南
+[GeoPreviewer](../README.zh-CN.md)　/　5.0　/　开发者指南
 
 # MCP 查询与图层面板
 

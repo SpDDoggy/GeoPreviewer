@@ -1,4 +1,4 @@
-[GeoPreviewer](../README.md)　/　5.0 功能预览　/　数据格式
+[GeoPreviewer](../README.zh-CN.md)　/　5.0　/　数据格式
 
 # 打开数据，选择交付格式
 
@@ -42,4 +42,4 @@ FileGDB、Shapefile 和 MDB 提供属性写回入口。能否保存还取决于�
 
 KML 与 KMZ 导出会转换为 WGS 84。数据缺少坐标系时，请先核对源坐标系，可用 PRJ 或 WKT 指定。复杂符号只保留可以转换的部分。
 
-[用青屿河湾练习数据与地图输出](quickstart.md)　·　[返回主页](../README.md)
+[用青屿河湾练习数据与地图输出](quickstart.md)　·　[返回主页](../README.zh-CN.md)

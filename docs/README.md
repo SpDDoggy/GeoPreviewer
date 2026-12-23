@@ -1,8 +1,8 @@
 # GeoPreviewer 文档
 
-[返回首页](../README.md) · [English](../README.en.md) · [下载 4.3.0](https://github.com/SpDDoggy/GeoPreviewer/releases/tag/v4.3.0-stable.20261109002000) · [更新日志](../CHANGELOG.md)
+[返回首页](../README.zh-CN.md) · [English](../README.md) · [下载稳定版](https://github.com/SpDDoggy/GeoPreviewer/releases/latest) · [更新日志](../CHANGELOG.md)
 
-以下内容面向 Windows x64 的 **5.0 功能预览**。
+以下内容面向 Windows x64 的 **5.0**。
 
 ## 使用桌面端
 
