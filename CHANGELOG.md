@@ -2,6 +2,31 @@
 
 [GeoPreviewer](README.zh-CN.md)　·　[English](README.md)　·　[所有正式版本](https://github.com/SpDDoggy/GeoPreviewer/releases)
 
+## [5.0.3](https://github.com/SpDDoggy/GeoPreviewer/releases/tag/v5.0.3-stable.20261226090653) · 2026-12-26
+
+本次更新主要修复属性表编辑、地图选择联动及 ArcGIS 地图文档兼容性问题，进一步提升日常使用的稳定性。
+
+### 属性表
+
+- 修复点击属性表末列右侧空白区域时可能导致程序闪退的问题。
+- 修复数据库路径过长时，未保存的编辑内容无法正常生成恢复日志的问题。
+- 修复按属性选择后，地图未同步高亮所选要素的问题。
+- 修复重新执行属性查询后，地图可能保留上一次选择结果的问题。
+
+### ArcGIS 兼容性
+
+- 修复部分 MXD 地图文档重新关联数据源时出现 `Only XY geometry is supported.` 错误的问题。
+- 支持含 Z、M 坐标的矢量图层进行二维地图预览，保留原始数据的几何维度。
+
+### 多语言支持
+
+- 修复英文界面下字段统计窗口部分标题及统计指标仍显示中文的问题。
+- 修复英文界面下符号系统部分控件及图例表头仍显示中文的问题。
+- 修复部分按钮文字显示不完整的问题。
+- 完善地图选择状态及坐标系信息的本地化显示。
+
+感谢各位用户提供问题反馈、测试数据及协助验证。
+
 ## [5.0.2](https://github.com/SpDDoggy/GeoPreviewer/releases/tag/v5.0.2-stable.20261215052506) · 2026-12-15
 
 - 内置 GeoBridge，可直接打开 MXD、LYR 和 LYRX，修复断链图层并导入 MXD 布局。
